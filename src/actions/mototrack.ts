@@ -40,13 +40,27 @@ export async function getMotoTrackStatus(): Promise<MotoTrackStatus> {
   `;
   const transportCount = Number(transportRows[0]?.total ?? 0);
 
-  // Busca o piloto no MotoTrack por email ou username 'weverson'
+  // Busca o piloto no MotoTrack estritamente pelo email do usuário logado
   const userEmail = user.email?.toLowerCase().trim() ?? "";
+  if (!userEmail) {
+    return {
+      connected: false,
+      motoUserId: null,
+      username: null,
+      displayName: null,
+      email: null,
+      motosCount: 0,
+      fuelEntriesCount: 0,
+      maintenanceCount: 0,
+      lastSyncedAt: null,
+      transportCategoryCount: transportCount,
+    };
+  }
+
   const pilotRows = await sqlMoto`
     SELECT user_id, email, display_name, username
     FROM motogarage.pilots
     WHERE lower(email) = ${userEmail}
-       OR lower(username) = 'weverson'
     LIMIT 1
   `;
 
@@ -84,7 +98,7 @@ export async function getMotoTrackStatus(): Promise<MotoTrackStatus> {
   return {
     connected: true,
     motoUserId,
-    username: pilot.username ? String(pilot.username) : "weverson",
+    username: pilot.username ? String(pilot.username) : (userEmail.split("@")[0] ?? "piloto"),
     displayName: pilot.display_name ? String(pilot.display_name) : (user.name ?? null),
     email: pilot.email ? String(pilot.email) : (user.email ?? null),
     motosCount: motorcycles.length,
@@ -102,17 +116,18 @@ export async function createMotoTrackAccount() {
   const user = await requireSessionUser();
   const sqlMoto = getMotoTrackDb();
 
-  const userEmail = user.email?.toLowerCase().trim() ?? "weversonf@gmail.com";
-  const displayName = user.name || "Weverson Feitosa";
+  const userEmail = user.email?.toLowerCase().trim();
+  if (!userEmail) throw new Error("Usuário não possui e-mail cadastrado.");
+  const displayName = user.name || userEmail.split("@")[0] || "Piloto";
+  const defaultUsername = userEmail.split("@")[0].replace(/[^a-z0-9]/gi, "").toLowerCase();
 
   // Cria ou atualiza o piloto
   await sqlMoto`
     INSERT INTO motogarage.pilots (user_id, email, display_name, username, provider, first_seen_at, last_seen_at)
-    VALUES (${user.uid}, ${userEmail}, ${displayName}, 'weverson', 'google.com', now(), now())
+    VALUES (${user.uid}, ${userEmail}, ${displayName}, ${defaultUsername}, 'google.com', now(), now())
     ON CONFLICT (user_id) DO UPDATE
       SET email = ${userEmail},
           display_name = ${displayName},
-          username = 'weverson',
           last_seen_at = now();
   `;
 
@@ -135,11 +150,12 @@ export async function syncMotoTrack() {
   const sqlMoto = getMotoTrackDb();
 
   const userEmail = user.email?.toLowerCase().trim() ?? "";
+  if (!userEmail) throw new Error("Usuário não possui e-mail cadastrado.");
+
   const pilotRows = await sqlMoto`
     SELECT user_id, email, display_name, username
     FROM motogarage.pilots
     WHERE lower(email) = ${userEmail}
-       OR lower(username) = 'weverson'
     LIMIT 1
   `;
 
