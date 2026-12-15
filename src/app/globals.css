@@ -49,72 +49,74 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* MuFinance redesign nivel 3: verde-esmeralda como cor-assinatura */
+  --background: oklch(0.985 0.008 165);
+  --foreground: oklch(0.19 0.02 175);
+  --card: oklch(1 0.003 165);
+  --card-foreground: oklch(0.19 0.02 175);
+  --popover: oklch(1 0.003 165);
+  --popover-foreground: oklch(0.19 0.02 175);
+  --primary: oklch(0.51 0.13 163);
+  --primary-foreground: oklch(0.99 0.01 165);
+  --secondary: oklch(0.955 0.015 165);
+  --secondary-foreground: oklch(0.3 0.05 168);
+  --muted: oklch(0.96 0.012 165);
+  --muted-foreground: oklch(0.46 0.03 172);
+  --accent: oklch(0.94 0.03 163);
+  --accent-foreground: oklch(0.32 0.07 165);
+  --destructive: oklch(0.55 0.21 25);
+  --border: oklch(0.91 0.015 168);
+  --input: oklch(0.89 0.018 168);
+  --ring: oklch(0.6 0.14 162);
+  --chart-1: oklch(0.6 0.15 162);
+  --chart-2: oklch(0.62 0.19 18);
+  --chart-3: oklch(0.72 0.15 75);
+  --chart-4: oklch(0.65 0.12 215);
+  --chart-5: oklch(0.58 0.15 300);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.97 0.012 165);
+  --sidebar-foreground: oklch(0.22 0.025 172);
+  --sidebar-primary: oklch(0.51 0.13 163);
+  --sidebar-primary-foreground: oklch(0.99 0.01 165);
+  --sidebar-accent: oklch(0.92 0.035 163);
+  --sidebar-accent-foreground: oklch(0.3 0.07 165);
+  --sidebar-border: oklch(0.9 0.018 168);
+  --sidebar-ring: oklch(0.6 0.14 162);
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
+  /* Dark com profundidade: fundo azul-petroleo, cards um degrau acima */
+  --background: oklch(0.155 0.02 195);
+  --foreground: oklch(0.96 0.01 175);
+  --card: oklch(0.205 0.022 195);
+  --card-foreground: oklch(0.96 0.01 175);
+  --popover: oklch(0.22 0.022 195);
+  --popover-foreground: oklch(0.96 0.01 175);
+  --primary: oklch(0.72 0.15 162);
+  --primary-foreground: oklch(0.17 0.04 168);
+  --secondary: oklch(0.26 0.025 195);
+  --secondary-foreground: oklch(0.94 0.012 175);
+  --muted: oklch(0.24 0.022 195);
+  --muted-foreground: oklch(0.72 0.025 185);
+  --accent: oklch(0.3 0.045 168);
+  --accent-foreground: oklch(0.9 0.05 163);
+  --destructive: oklch(0.7 0.19 22);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.985 0 0);
-  --sidebar-primary-foreground: oklch(0.205 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.68 0.14 162);
+  --chart-1: oklch(0.72 0.15 162);
+  --chart-2: oklch(0.7 0.17 18);
+  --chart-3: oklch(0.78 0.14 75);
+  --chart-4: oklch(0.72 0.11 215);
+  --chart-5: oklch(0.7 0.13 300);
+  --sidebar: oklch(0.18 0.022 195);
+  --sidebar-foreground: oklch(0.94 0.012 175);
+  --sidebar-primary: oklch(0.72 0.15 162);
+  --sidebar-primary-foreground: oklch(0.17 0.04 168);
+  --sidebar-accent: oklch(0.28 0.05 168);
+  --sidebar-accent-foreground: oklch(0.9 0.05 163);
+  --sidebar-border: oklch(1 0 0 / 9%);
+  --sidebar-ring: oklch(0.68 0.14 162);
 }
 
 @layer base {
@@ -122,10 +124,37 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
   html {
     @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 28%, transparent);
+  }
+  /* Scrollbar discreta no sistema do tema */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--muted-foreground) 35%, transparent)
+      transparent;
+  }
+  :focus-visible {
+    outline: 2px solid color-mix(in oklch, var(--ring) 70%, transparent);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
