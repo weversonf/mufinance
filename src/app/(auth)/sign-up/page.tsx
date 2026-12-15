@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { motion } from "motion/react"
@@ -25,6 +24,7 @@ import {
   InputGroupButton,
 } from "@/components/ui/input-group"
 import { useAuth } from "@/components/auth/auth-provider"
+import { AppleIcon, GoogleIcon } from "@/components/auth/social-icons"
 import dynamic from "next/dynamic"
 
 const GlobeDemo = dynamic(() => import("@/components/globe-demo"), {
@@ -176,23 +176,11 @@ export default function SignUpPage() {
             variants={itemVariants}
           >
             <Button variant="outline" size="lg" className="gap-2" type="button" onClick={() => void handleGoogle()} disabled={isLoading || isSuccess}>
-              <Image
-                src="/logos/google-com.png"
-                alt="Google"
-                width={16}
-                height={16}
-                className="size-4"
-              />
+              <GoogleIcon className="size-4" />
               <span className="text-sm">Google</span>
             </Button>
             <Button variant="outline" size="lg" className="gap-2" type="button" onClick={() => setError("Cadastro com Apple ainda não está habilitado neste projeto.")} disabled={isLoading || isSuccess}>
-              <Image
-                src="/logos/apple-com.png"
-                alt="Apple"
-                width={16}
-                height={16}
-                className="size-4"
-              />
+              <AppleIcon className="size-4" />
               <span className="text-sm">Apple</span>
             </Button>
           </motion.div>
