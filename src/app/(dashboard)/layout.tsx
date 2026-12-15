@@ -8,7 +8,7 @@ import { GlobalAddTransaction } from "@/components/global-add-transaction"
 import { MobileBottomNav } from "@/components/mobile-bottom-nav"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { PrivacyProvider, PrivacyToggle } from "@/components/privacy-toggle"
-import { DashboardCustomizerProvider, DashboardCustomizeHeaderButton } from "@/components/dashboard/dashboard-customizer-context"
+import { DashboardCustomizerProvider } from "@/components/dashboard/dashboard-customizer-context"
 import { Separator } from "@/components/ui/separator"
 import {
   SidebarInset,
@@ -30,8 +30,8 @@ export default function DashboardLayout({
             <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 pt-[env(safe-area-inset-top)] sm:h-16">
-          <div className="flex min-w-0 items-center gap-2 px-3 sm:px-4">
+        <header className="flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center gap-2 pt-[env(safe-area-inset-top)]">
+          <div className="flex items-center gap-2 px-4">
             <SidebarTrigger className="-ml-1" />
             <Separator
               orientation="vertical"
@@ -41,13 +41,10 @@ export default function DashboardLayout({
               <DynamicBreadcrumb />
             </div>
           </div>
-          <div className="ml-auto flex items-center gap-1.5 pr-3 sm:gap-3 sm:pr-4">
+          <div className="ml-auto flex items-center gap-2 pr-4">
             <kbd className="pointer-events-none hidden h-6 select-none items-center gap-1 rounded border bg-muted px-2 font-mono text-[10px] font-medium text-muted-foreground sm:flex">
-               Ctrl + K
+              <span className="text-xs">⌘</span>K
             </kbd>
-            <div className="hidden items-center gap-1.5 sm:contents">
-              <DashboardCustomizeHeaderButton />
-            </div>
             <PrivacyToggle />
             <ThemeToggle />
           </div>

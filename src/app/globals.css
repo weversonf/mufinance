@@ -123,8 +123,6 @@
   }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
-    padding-top: env(safe-area-inset-top, 0px);
   }
   html {
     @apply font-sans;

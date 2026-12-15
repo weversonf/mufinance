@@ -16,7 +16,8 @@ import {
   SortableContext,
   useSortable,
 } from "@dnd-kit/sortable"
-import { GripVerticalIcon } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { GripVerticalIcon, LayoutGridIcon, LockIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { ForecastOverview } from "@/components/dashboard/forecast-overview"
 import { AccountCards } from "@/components/dashboard/account-cards"
@@ -158,7 +159,39 @@ export function DashboardCustomizer() {
   const activeBlock = blocks.find((b) => b.id === activeId)
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col gap-3 p-3 pt-2 sm:gap-4 sm:p-4 sm:pt-2">
+    <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
+      {/* Edit toggle — no template original fica aqui, nao no header */}
+      <div className="flex items-center justify-end gap-2">
+        {editing && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-7 text-xs text-muted-foreground"
+            onClick={handleReset}
+          >
+            Restaurar layout
+          </Button>
+        )}
+        <Button
+          variant={editing ? "default" : "outline"}
+          size="sm"
+          className="h-7 gap-1.5 text-xs"
+          onClick={() => customizer?.setEditing(!editing)}
+        >
+          {editing ? (
+            <>
+              <LockIcon className="size-3" />
+              Bloquear
+            </>
+          ) : (
+            <>
+              <LayoutGridIcon className="size-3" />
+              Personalizar
+            </>
+          )}
+        </Button>
+      </div>
+
       <DndContext
         sensors={sensors}
         collisionDetection={pointerWithin}
@@ -170,7 +203,7 @@ export function DashboardCustomizer() {
           items={blocks.map((b) => b.id)}
           strategy={nullStrategy}
         >
-          <div className="grid min-w-0 grid-cols-12 gap-3 sm:gap-4">
+          <div className="grid grid-cols-12 gap-4">
             {blocks.map((block) => (
               <SortableWidget
                 key={block.id}

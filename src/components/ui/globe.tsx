@@ -239,13 +239,19 @@ export function Globe({ globeConfig, data }: WorldProps) {
 }
 
 export function WebGLRendererConfig() {
-  const { gl, size } = useThree();
+  const { gl, size, camera } = useThree();
 
   useEffect(() => {
     gl.setPixelRatio(window.devicePixelRatio);
     gl.setSize(size.width, size.height);
     gl.setClearColor(0xffaaff, 0);
-  }, []);
+    // Sem isto a camera fica no aspect fixo (1.2) e o globo distorce
+    // (elipse) sempre que o painel nao tem essa proporcao.
+    if (size.height > 0 && "aspect" in camera) {
+      camera.aspect = size.width / size.height;
+      camera.updateProjectionMatrix();
+    }
+  }, [gl, size, camera]);
 
   return null;
 }
