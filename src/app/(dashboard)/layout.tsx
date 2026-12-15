@@ -30,7 +30,7 @@ export default function DashboardLayout({
             <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center gap-2 pt-[env(safe-area-inset-top)]">
+        <header className="sticky top-0 z-30 flex h-[calc(4rem+env(safe-area-inset-top))] shrink-0 items-center gap-2 border-b border-border/60 bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
           <div className="flex items-center gap-2 px-4">
             <SidebarTrigger className="-ml-1" />
             <Separator

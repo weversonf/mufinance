@@ -27,6 +27,8 @@ import { MoneyMovement } from "@/components/dashboard/money-movement"
 import { RecentTransactions } from "@/components/dashboard/recent-transactions"
 import { HealthScore } from "@/components/dashboard/health-score"
 import { useDashboardCustomizer } from "@/components/dashboard/dashboard-customizer-context"
+import { BalanceHero } from "@/components/dashboard/balance-hero"
+import { motion, useReducedMotion } from "motion/react"
 
 type WidgetSize = "sm" | "lg" | "full"
 
@@ -60,23 +62,32 @@ const nullStrategy = () => null
 function SortableWidget({
   block,
   editing,
+  index,
 }: {
   block: Block
   editing: boolean
+  index: number
 }) {
+  const reduceMotion = useReducedMotion()
   const { attributes, listeners, setNodeRef, isDragging } = useSortable({
     id: block.id,
     disabled: !editing,
   })
 
   return (
-    <div
+    <motion.div
       ref={setNodeRef}
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+      animate={{ opacity: isDragging ? 0.3 : 1, y: 0 }}
+      transition={{
+        duration: 0.4,
+        delay: reduceMotion ? 0 : Math.min(index, 6) * 0.06,
+        ease: [0.22, 1, 0.36, 1],
+      }}
       className={cn(
         sizeClass[block.size],
-        "relative transition-opacity duration-200",
-        isDragging && "opacity-30",
-        editing && !isDragging && "rounded-xl ring-2 ring-dashed ring-primary/20",
+        "relative",
+        editing && !isDragging && "rounded-2xl ring-2 ring-dashed ring-primary/30",
       )}
     >
       {editing && (
@@ -92,7 +103,7 @@ function SortableWidget({
       <div className={cn("h-full [&>*]:h-full", editing && "pointer-events-none select-none")}>
         {block.component}
       </div>
-    </div>
+    </motion.div>
   )
 }
 
@@ -159,9 +170,14 @@ export function DashboardCustomizer() {
   const activeBlock = blocks.find((b) => b.id === activeId)
 
   return (
-    <div className="flex flex-1 flex-col gap-4 p-4 pt-0">
-      {/* Edit toggle — no template original fica aqui, nao no header */}
-      <div className="flex items-center justify-end gap-2">
+    <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-5 p-4 pt-4 sm:p-6 sm:pt-5">
+      <BalanceHero />
+      {/* Edit toggle — dentro do dashboard, como no template */}
+      <div className="flex items-center justify-between gap-2">
+        <h1 className="text-lg font-bold tracking-tight sm:text-xl">
+          Visão geral
+        </h1>
+        <div className="flex items-center gap-2">
         {editing && (
           <Button
             variant="ghost"
@@ -190,6 +206,7 @@ export function DashboardCustomizer() {
             </>
           )}
         </Button>
+        </div>
       </div>
 
       <DndContext
@@ -203,12 +220,13 @@ export function DashboardCustomizer() {
           items={blocks.map((b) => b.id)}
           strategy={nullStrategy}
         >
-          <div className="grid grid-cols-12 gap-4">
-            {blocks.map((block) => (
+          <div className="grid grid-cols-12 gap-4 sm:gap-5">
+            {blocks.map((block, index) => (
               <SortableWidget
                 key={block.id}
                 block={block}
                 editing={editing}
+                index={index}
               />
             ))}
           </div>

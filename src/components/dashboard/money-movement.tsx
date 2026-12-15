@@ -27,11 +27,11 @@ import { ArrowDownLeftIcon, ArrowUpRightIcon } from "lucide-react"
 const chartConfig = {
   moneyIn: {
     label: "Entradas",
-    color: "var(--color-primary)",
+    color: "var(--color-chart-1)",
   },
   moneyOut: {
     label: "Saídas",
-    color: "var(--color-muted-foreground)",
+    color: "var(--color-chart-2)",
   },
 } satisfies ChartConfig
 

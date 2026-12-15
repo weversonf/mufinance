@@ -21,7 +21,7 @@ export function GlobalAddTransaction() {
         size="icon"
         onClick={() => setOpen(true)} 
         aria-label="Nova transação"
-        className="fixed bottom-28 right-5 z-30 size-11 rounded-full shadow-lg md:bottom-6 md:right-6"
+        className="fixed right-5 bottom-28 z-30 size-12 rounded-full shadow-xl shadow-primary/35 transition-transform motion-safe:hover:scale-105 motion-safe:active:scale-95 md:right-6 md:bottom-6"
       >
         <PlusIcon className="size-5" />
       </Button>

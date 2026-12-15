@@ -39,9 +39,9 @@ type DisplayCard = AccountCard & {
 
 function buildInitialCards(accountCards: AccountCard[]): DisplayCard[] {
   const styles = [
-    { style: "bg-muted text-foreground", icon: <EuroIcon className="size-5 opacity-30" />, chipColor: "bg-foreground/10" },
-    { style: "bg-primary text-primary-foreground", icon: <BitcoinIcon className="size-5 opacity-30" />, chipColor: "bg-primary-foreground/20" },
-    { style: "bg-card text-card-foreground ring-1 ring-border", icon: <ChartLineIcon className="size-5 opacity-30" />, chipColor: "bg-foreground/10" },
+    { style: "bg-[linear-gradient(135deg,oklch(0.45_0.12_165),oklch(0.6_0.14_158))] text-white", icon: <EuroIcon className="size-5 opacity-40" />, chipColor: "bg-white/25" },
+    { style: "bg-[linear-gradient(135deg,oklch(0.24_0.04_200),oklch(0.34_0.06_190))] text-white", icon: <BitcoinIcon className="size-5 opacity-40" />, chipColor: "bg-white/20" },
+    { style: "bg-card text-card-foreground ring-1 ring-border", icon: <ChartLineIcon className="size-5 text-primary opacity-70" />, chipColor: "bg-primary/15" },
   ]
   return accountCards.map((card, index) => ({ ...card, ...styles[index % styles.length], last4: "" }))
 }
